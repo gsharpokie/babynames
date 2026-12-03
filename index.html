@@ -90,16 +90,23 @@ footer { font-size: .85rem; color: var(--muted); }
 
 /* Main landmark for screen readers; keeps the same spacing as before. */
 .wrap-main { display: grid; gap: inherit; min-width: 0; }
+
+/* accessibility helpers */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip-link { position: absolute; left: .75rem; top: -4rem; z-index: 10000; padding: .55rem .9rem; background: #111; color: #fff; border-radius: 6px; font-weight: 600; text-decoration: none; outline: 3px solid #fff; outline-offset: 0; }
+.skip-link:focus { top: .75rem; }
+main:focus { outline: none; }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <div class="wrap">
   <header>
     <div class="kicker">By Gwen Sharp · <a href="https://x.com/gsharpokie">@gsharpokie</a></div>
     <h1>Names in Fashion</h1>
     <p class="lede">No company sells baby names, and no ad tells parents what to pick. Yet names rise and fall like clothing styles, which makes them one of the cleanest ways to watch culture change. Look up your own name, or start with a comparison.</p>
   </header>
-  <main class="wrap-main">
+  <main id="main" class="wrap-main" tabindex="-1">
 
   <section class="card">
     <h2>How popular was it?</h2>
